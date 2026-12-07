@@ -1,0 +1,19 @@
+[general]
+name=GeoRehber Risk & Suitability Analysis
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+description=Raster based risk and suitability analysis (weighted overlay) with study area clipping, reclassification and weights.
+about=Pick the rasters that describe your problem (slope, land use, distance to roads and so on), a study area polygon and a target CRS. Every raster is reprojected to one common grid and clipped to the study area. Continuous rasters are classified with natural breaks (Jenks), quantiles or equal intervals; categorical rasters are scored code by code. Scores may be decimals and the score range is configurable (default 1 to 5). Weights are entered as percentages with a live total. By default a pixel with missing data in any criterion stays NoData. The result is a GeoTIFF styled in five classes from very low to very high with a colour-blind friendly palette. Work runs in the background in blocks, with progress and cancel. Settings can be saved to and loaded from JSON. Uses only libraries bundled with QGIS (GDAL, NumPy), no extra installs.
+    Probleminizi tanımlayan rasterları (eğim, arazi kullanımı, yola uzaklık gibi), bir çalışma alanı poligonunu ve hedef CRS'i seçin. Tüm rasterlar ortak bir ızgaraya dönüştürülür ve çalışma alanına göre kesilir. Sürekli rasterlar doğal kırılmalar (Jenks), quantile veya eşit aralıkla sınıflandırılır; kategorik rasterlar kod kod puanlanır. Puanlar ondalıklı olabilir, puan aralığı ayarlanabilir (varsayılan 1-5). Ağırlıklar yüzde olarak girilir, toplam canlı gösterilir. Varsayılan olarak herhangi bir kriterde verisi olmayan piksel NoData kalır. Sonuç, renk körlüğüne uygun paletle "Çok düşük"ten "Çok yüksek"e beş sınıfta gösterilen bir GeoTIFF'tir. İşlem arka planda, bloklar halinde, ilerleme ve iptal ile çalışır. Ayarlar JSON olarak kaydedilip yüklenebilir. Ek kurulum gerekmez.
+version=2.0.0
+author=Mehmet Ali Yanmaz (GeoRehber)
+email=georehber01@gmail.com
+homepage=https://georehber.com/qgis-eklentileri.html
+repository=https://github.com/georehber/qgis-risk-suitability
+tracker=https://github.com/georehber/qgis-risk-suitability/issues
+tags=suitability, risk, weighted overlay, multi criteria, mcda, reclassify, raster, analysis, site selection, turkey
+category=Raster
+icon=resources/icons/icon.svg
+experimental=False
+deprecated=False
+changelog=2.0.0 - Complete rewrite: study area and target CRS are applied, common grid at a chosen resolution, missing data gives NoData by default, Jenks, quantile and equal interval classes, categorical codes including 0, decimal scores, live weight total, summary page, JSON settings, styled five-class result, background block processing with progress and cancel, shared GeoRehber menu, QGIS 4 support.

@@ -1,0 +1,45 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest numpy
+      - run: pytest -q tests
+
+  qgis:
+    name: QGIS ${{ matrix.qgis }} on Linux
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: ["3.44", "4.4"]
+    container:
+      image: qgis/qgis:${{ matrix.qgis }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/qgis_integration.py
+
+  qt6:
+    name: PyQGIS 4 checker
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/qgis/pyqgis4-checker:main-ubuntu
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - run: pyqt5_to_pyqt6.py --dry_run --logfile pyqt6_checker.log georehber_risk_suitability
+      - if: always()
+        run: cat pyqt6_checker.log || true

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+__MACOSX/
+dist/
+.pytest_cache/
+.venv/
